@@ -58,6 +58,8 @@ This is a static website with no build step or dependencies. Open `index.html` d
 
 [Project Sentinel](https://www.adityaraval.in/project-sentinel.html) is a local-first privacy policy authoring and enforcement prototype founded and led by Aditya Raval. It includes strict SPL 1.0 policy validation, deterministic simulation, a local-first PWA, and a Chromium Manifest V3 adapter for supported network-domain rules.
 
+**Live demo:** https://project-sentinel-mu-ashen.vercel.app  
+**Source code:** https://github.com/aditya-ravall/project-sentinel  
 **Project owner:** [Aditya Raval](https://adityaraval.in)
 
 The project is a prototype/public preview and has not undergone an independent security audit. See the project page for implementation scope and limitations.
