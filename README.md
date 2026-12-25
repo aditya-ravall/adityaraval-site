@@ -1,65 +1,59 @@
-# Aditya Raval — Personal Cybersecurity Portfolio
+# Aditya Raval — Cybersecurity Portfolio
 
-Personal portfolio website for Aditya Raval, a BCA Cyber Security student and freelance frontend developer. Showcases projects, certifications, and professional profile.
-
-## Structure
-
-```
-adityaraval-site/
-├── index.html                  # Main HTML entry point
-├── css/
-│   ├── style.css                # Reset, root variables, base typography, and layout utilities
-│   ├── components.css           # Nav, hero, stats, about, capabilities, projects, certifications, contact, send-message, footer, lightbox, reveal system
-│   └── responsive.css           # Media query breakpoints and responsive overrides
-├── js/
-│   ├── main.js                  # Entry point / magnetic button interactions
-│   ├── navigation.js             # Active nav-link tracking and hamburger menu
-│   ├── animations.js             # Scroll reveal system and count-up statistics
-│   ├── particles.js              # Hero particle canvas background
-│   └── certifications.js         # Certificate lightbox
-├── assets/
-│   ├── images/
-│   │   ├── aditya-photo.jpg
-│   │   └── favicon.png
-│   ├── certifications/
-│   │   ├── acmegrade.jpg
-│   │   ├── Deloitte.png
-│   │   └── Commonwealth.png
-│   └── resume/
-│       └── Aditya_Raval_Resume.pdf
-├── README.md
-└── .gitignore
-```
-
-## Technologies
-
-- HTML5
-- CSS3
-- Vanilla JavaScript
+A static, five-room personal portfolio for Aditya Raval. The experience retains the supplied reference-inspired navigation and page transitions, with a restrained cybersecurity color palette and an accessible light/dark theme switch.
 
 ## Features
 
-- Responsive portfolio layout
-- Interactive particle background
-- Scroll reveal animations
-- Project showcase
-- Certifications with lightbox
-- Responsive navigation
-- Social links
-- Resume access
-- Contact section
+- Five navigable sections: Home, The Story, The Work, Off-hours, and Contact.
+- Responsive floating navigation, page indicators, keyboard controls, and touch swipe navigation.
+- Light and dark themes with a circular switch in the top navigation.
+- Theme preference saved locally in the browser (`localStorage`); first visit follows the operating-system preference.
+- Certificate previews and a downloadable/viewable resume.
+- No build step, package manager, framework install, or backend required.
 
-## Usage
+## Project structure
 
-This is a static website with no build step or dependencies. Open `index.html` directly in a browser, or serve the folder with any static file server (e.g. VS Code Live Server, Vercel).
+```text
+.
+├── index.html
+├── README.md
+├── .editorconfig
+├── .gitignore
+└── assets/
+    ├── css/
+    │   └── portfolio.css
+    ├── js/
+    │   ├── theme-init.js
+    │   ├── theme.js
+    │   ├── navigation.js
+    │   └── certificates.js
+    ├── images/
+    │   ├── aditya-raval.jpg
+    │   └── favicon.png
+    ├── certificates/
+    │   └── [certificate images]
+    └── documents/
+        └── aditya-raval-resume.pdf
+```
 
+## Run locally
 
-## Featured project: Project Sentinel
+Python 3 is sufficient. From this directory, run:
 
-[Project Sentinel](https://www.adityaraval.in/project-sentinel.html) is a local-first privacy policy authoring and enforcement prototype founded and led by Aditya Raval. It includes strict SPL 1.0 policy validation, deterministic simulation, a local-first PWA, and a Chromium Manifest V3 adapter for supported network-domain rules.
+```bash
+python -m http.server 4173
+```
 
-**Live demo:** https://project-sentinel-mu-ashen.vercel.app  
-**Source code:** https://github.com/aditya-ravall/project-sentinel  
-**Project owner:** [Aditya Raval](https://adityaraval.in)
+Open <http://localhost:4173> in a browser. On Windows, `py -m http.server 4173` also works. An internet connection is used for the Tailwind CDN and Google Fonts; the portfolio content and local assets are served from this folder.
 
-The project is a prototype/public preview and has not undergone an independent security audit. See the project page for implementation scope and limitations.
+## Theme behavior
+
+The first visit follows the system color preference. After a visitor uses the theme switch, that choice is saved in local storage under `aditya-portfolio-theme` and remains in effect on future visits in the same browser.
+
+## Contact
+
+Email: [adityaraval.contact@gmail.com](mailto:adityaraval.contact@gmail.com)
+
+## Deployment safety
+
+This is a standalone local source package. It contains no Git history, deployment credentials, or automatic publishing configuration. It has not been published, and no live website, repository, DNS setting, or hosting deployment has been modified. Review and explicitly approve the package before any deployment.
