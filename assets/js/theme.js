@@ -11,7 +11,6 @@
     var isDark = nextTheme === 'dark';
 
     root.setAttribute('data-theme', nextTheme);
-    root.style.colorScheme = nextTheme;
 
     if (toggle) {
       var nextLabel = isDark ? 'Switch to light mode' : 'Switch to dark mode';
