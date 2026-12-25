@@ -289,3 +289,11 @@
 html{color-scheme:light;}
 html[data-theme="dark"]{color-scheme:dark;}
 @media (prefers-reduced-motion: reduce){.theme-toggle{transition:none;}}
+
+
+/* CSP-compatible presentational rules */
+.portrait-frame{aspect-ratio:4/5}
+.portrait-image{object-position:center top}
+.paper-tape{background:rgba(15,118,110,.12);border:1px dashed rgba(15,118,110,.32)}
+.tinkering-card{background:linear-gradient(180deg,#F8F1E2 0%,#F2E6CF 100%)}
+body.cert-open{overflow:hidden}
