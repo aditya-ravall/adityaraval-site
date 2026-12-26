@@ -1,10 +1,10 @@
 # Aditya Raval — Cybersecurity Portfolio
 
-A static, responsive personal portfolio for Aditya Raval. The site uses a five-room navigation model, light/dark themes, locally compiled Tailwind CSS, and a separate Project Sentinel overview page.
+A static, responsive personal portfolio for Aditya Raval. The site uses four named portfolio sections—Profile, Selected Work, Beyond the Terminal, and Open Channel—plus the home overview, light/dark themes, locally compiled Tailwind CSS, and a separate Project Sentinel overview page.
 
 ## Features
 
-- Five navigable sections: Home, The Story, The Work, Off-hours, and Contact.
+- Four core sections: Profile, Selected Work, Beyond the Terminal, and Open Channel, navigated from the Home overview.
 - Responsive navigation, page indicators, keyboard controls, and touch-swipe navigation.
 - Light and dark themes with a locally stored browser preference.
 - Certificate previews using a native HTML dialog.
