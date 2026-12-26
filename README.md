@@ -1,10 +1,10 @@
 # Aditya Raval — Cybersecurity Portfolio
 
-A static, responsive personal portfolio for Aditya Raval. The site uses four named portfolio sections—The Dossier, The Case Files, After Hours, and The Boardroom—plus the home overview, light/dark themes, locally compiled Tailwind CSS, and a separate Project Sentinel overview page.
+A static, responsive personal portfolio for Aditya Raval. The site uses four named portfolio sections—WHOAMI, OPERATIONS, OFF-GRID, and SECURE LINE—plus the home overview, light/dark themes, locally compiled Tailwind CSS, and a separate Project Sentinel overview page.
 
 ## Features
 
-- Four core sections: The Dossier, The Case Files, After Hours, and The Boardroom, navigated from the Home overview.
+- Four core sections: WHOAMI, OPERATIONS, OFF-GRID, and SECURE LINE, navigated from the Home overview.
 - Responsive navigation, page indicators, keyboard controls, and touch-swipe navigation.
 - Light and dark themes with a locally stored browser preference.
 - Certificate previews using a native HTML dialog.
