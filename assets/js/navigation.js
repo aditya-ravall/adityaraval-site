@@ -1,6 +1,6 @@
 (function(){
   const ORDER = ['home','story','work','life','contact'];
-  const LABELS = {home:'Overview',story:'WHOAMI',work:'OPERATIONS',life:'OFF-GRID',contact:'SECURE LINE'};
+  const LABELS = {home:'Overview',story:'ABOUT ME',work:'PROJECTS',life:'OFFLINE',contact:'CONTACT'};
   const pages = {}; ORDER.forEach(k => pages[k] = document.getElementById('page-' + k));
   const dotsHost = document.getElementById('dots');
   ORDER.forEach((k,i) => { const d=document.createElement('button'); d.className='pdot'; d.setAttribute('data-go',k); d.setAttribute('aria-label','Go to '+LABELS[k]); dotsHost.appendChild(d); });
