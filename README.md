@@ -1,10 +1,10 @@
 # Aditya Raval — Cybersecurity Portfolio
 
-A static, responsive personal portfolio for Aditya Raval. The site uses four named portfolio sections—Origin, The Lab, Beyond the Terminal, and Open Channel—plus the home overview, light/dark themes, locally compiled Tailwind CSS, and a separate Project Sentinel overview page.
+A static, responsive personal portfolio for Aditya Raval. The site uses four named portfolio sections—The Dossier, The Case Files, After Hours, and The Boardroom—plus the home overview, light/dark themes, locally compiled Tailwind CSS, and a separate Project Sentinel overview page.
 
 ## Features
 
-- Four core sections: Origin, The Lab, Beyond the Terminal, and Open Channel, navigated from the Home overview.
+- Four core sections: The Dossier, The Case Files, After Hours, and The Boardroom, navigated from the Home overview.
 - Responsive navigation, page indicators, keyboard controls, and touch-swipe navigation.
 - Light and dark themes with a locally stored browser preference.
 - Certificate previews using a native HTML dialog.
@@ -80,7 +80,7 @@ On Windows PowerShell, `py -m http.server 4173` also works. Open <http://localho
         └── Aditya_Raval_Resume.pdf
 ```
 
-Original high-resolution certificate images are stored in `assets/certifications/`; the optimized thumbnail versions are in `assets/certifications/optimized/`.
+The Dossieral high-resolution certificate images are stored in `assets/certifications/`; the optimized thumbnail versions are in `assets/certifications/optimized/`.
 
 ## Theme behavior
 
