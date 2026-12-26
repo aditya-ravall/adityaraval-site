@@ -58,7 +58,7 @@ On Windows PowerShell, `py -m http.server 4173` also works. Open <http://localho
 ├── tailwind.config.js
 ├── vercel.json
 ├── robots.txt
-├├── sitemap.xml
+├── sitemap.xml
 └── assets/
     ├── css/
     │   ├── portfolio.css
