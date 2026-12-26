@@ -55,7 +55,7 @@
 </div>
 <!-- ── Nav ── -->
 <header class="fixed top-4 left-1/2 -translate-x-1/2 z-40 w-[min(96%,1080px)]">
-<nav class="nav-pill rounded-full px-3 py-2 flex items-center justify-between gap-4">
+<nav aria-label="Primary" class="nav-pill rounded-full px-3 py-2 flex items-center justify-between gap-4">
 <button class="flex items-center gap-3 px-1" data-go="home">
 <span class="w-8 h-8 rounded-full bg-ink text-[color:var(--paper)] grid place-items-center font-display font-semibold text-[12px]">AR</span>
 <span class="hidden sm:block text-[13px] font-medium">Aditya</span>
@@ -91,7 +91,7 @@
 <!-- ─────────────── STAGE ─────────────── -->
 <main class="stage" id="stage">
 <!-- ╔════════════ 1 · HOME ════════════╗ -->
-<section class="page" data-page="home" id="page-home">
+<section aria-hidden="false" class="page active" data-page="home" id="page-home">
 <div class="max-w-[1180px] mx-auto stagger">
 <div class="grid grid-cols-12 gap-6 md:gap-10 items-center">
 <div class="col-span-12 md:col-span-8">
@@ -165,7 +165,7 @@
 </div>
 </section>
 <!-- ╔════════════ 2 · STORY ════════════╗ -->
-<section class="page" data-page="story" id="page-story">
+<section aria-hidden="true" class="page" data-page="story" id="page-story" inert>
 <div class="max-w-[1080px] mx-auto stagger">
 <div class="flex items-center justify-between mb-8"><span class="eyebrow">Room 01 · The story</span><span class="font-mono text-[11px] text-muted">scroll within / press →</span></div>
 <div class="grid grid-cols-12 gap-6 md:gap-10 items-end">
@@ -196,7 +196,7 @@
 </div>
 </section>
 <!-- ╔════════════ 3 · WORK ════════════╗ -->
-<section class="page" data-page="work" id="page-work">
+<section aria-hidden="true" class="page" data-page="work" id="page-work" inert>
 <div class="max-w-[1080px] mx-auto stagger">
 <div class="flex items-center justify-between mb-8"><span class="eyebrow">Room 02 · The work</span><span class="font-mono text-[11px] text-muted">scroll within / press →</span></div>
 <div class="grid grid-cols-12 gap-6 md:gap-10 items-end"><div class="col-span-12 md:col-span-7"><p class="eyebrow mb-3">Projects · experiments · tools</p><h2 class="display text-[clamp(40px,7vw,96px)]">Some things<br/>I've built<span class="text-accent">.</span></h2></div><div class="col-span-12 md:col-span-5"><p class="text-[15.5px] leading-relaxed text-ink-2">A small collection of security-focused projects. Each one is a way to turn concepts into something testable, inspectable and useful.</p></div></div>
@@ -208,7 +208,7 @@
 <p class="mt-3 text-[17px] md:text-[19px] font-display text-[color:var(--paper)]/85">Personal Privacy Policy Runtime</p>
 <p class="mt-5 text-[15px] leading-relaxed text-[color:var(--paper)]/85 max-w-xl">A local-first privacy policy runtime designed to let people define rules and apply them through browser enforcement adapters. The project is built around privacy-by-design, with policy processing kept on the user's device rather than a cloud backend.</p>
 <div class="mt-5 flex flex-wrap gap-2"><span class="chip">TypeScript</span><span class="chip">React</span><span class="chip">Manifest V3</span><span class="chip">Policy runtime</span><span class="chip">Local-first</span></div>
-<a class="btn btn-ghost mt-7 inline-flex" href="https://project-sentinel-mu-ashen.vercel.app/" rel="noopener noreferrer" target="_blank">Open live project <span aria-hidden="true">↗</span></a>
+<div class="mt-7 flex flex-wrap gap-2"><a class="btn btn-ghost inline-flex" href="project-sentinel.html">Read project overview</a><a class="btn btn-ghost inline-flex" href="https://project-sentinel-mu-ashen.vercel.app/" rel="noopener noreferrer" target="_blank">Open live project <span aria-hidden="true">↗</span></a></div>
 </div>
 <div class="col-span-12 md:col-span-5 border-t md:border-t-0 md:border-l border-[color:var(--paper)]/10 p-6 md:p-8 flex flex-col justify-center">
 <p class="font-mono text-[11px] tracking-widest text-[color:var(--paper)]/50 mb-4">DESIGN PRINCIPLES</p>
@@ -231,7 +231,7 @@
 </div>
 </section>
 <!-- ╔════════════ 4 · LIFE ════════════╗ -->
-<section class="page" data-page="life" id="page-life">
+<section aria-hidden="true" class="page" data-page="life" id="page-life" inert>
 <div class="max-w-[1080px] mx-auto stagger">
 <div class="flex items-center justify-between mb-8"><span class="eyebrow">Room 03 · Off-hours</span><span class="font-mono text-[11px] text-muted">scroll within / press →</span></div>
 <div class="grid grid-cols-12 gap-6 md:gap-10 items-end"><div class="col-span-12 md:col-span-7"><p class="eyebrow mb-3">Outside the lab</p><h2 class="display text-[clamp(40px,7vw,96px)]">Beyond the<br/>keyboard<span class="text-accent">.</span></h2></div><div class="col-span-12 md:col-span-5"><p class="text-[15.5px] leading-relaxed text-ink-2">A few things that keep life balanced: competitive chess, training, story-driven games and the occasional deep dive into something new.</p></div></div>
@@ -246,7 +246,7 @@
 </div>
 </section>
 <!-- ╔════════════ 5 · CONTACT ════════════╗ -->
-<section class="page" data-page="contact" id="page-contact">
+<section aria-hidden="true" class="page" data-page="contact" id="page-contact" inert>
 <div class="max-w-[1080px] mx-auto stagger h-full flex flex-col justify-center">
 <div class="flex items-center justify-between mb-8"><span class="eyebrow">Room 04 · Say hi</span><span class="font-mono text-[11px] text-muted">last room · ← to go back</span></div>
 <h2 class="display text-[clamp(64px,13vw,200px)]">Let's<br/><span class="italic font-medium">talk</span><span class="text-accent">.</span></h2>
@@ -261,13 +261,15 @@
 <p class="mt-8 text-[11px] text-muted font-mono">ADITYARAVAL.IN · VADODARA, INDIA</p>
 </div>
 </section>
+<p aria-atomic="true" aria-live="polite" class="sr-only" id="page-announcer"></p>
 </main>
 
-<div aria-hidden="true" aria-label="Certificate preview" class="cert-lightbox" id="cert-lightbox" role="dialog">
+<dialog aria-describedby="cert-lightbox-help" aria-labelledby="cert-lightbox-title" class="cert-lightbox" id="cert-lightbox">
+<h2 class="sr-only" id="cert-lightbox-title">Certificate preview</h2>
 <button aria-label="Close certificate preview" class="cert-close" type="button">×</button>
 <img alt="Certificate preview" id="cert-lightbox-image" src=""/>
-<p class="font-mono text-[11px] text-[color:var(--paper)]/70 mt-3">PRESS ESC OR CLICK OUTSIDE TO CLOSE</p>
-</div>
+<p class="font-mono text-[11px] text-[color:var(--paper)]/70 mt-3" id="cert-lightbox-help">Press Escape or select the close button to close this preview.</p>
+</dialog>
 <script src="assets/js/theme.js" defer></script>
 <script src="assets/js/navigation.js" defer></script>
 <script src="assets/js/certificates.js" defer></script>

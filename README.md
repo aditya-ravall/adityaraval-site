@@ -1,59 +1,99 @@
 # Aditya Raval — Cybersecurity Portfolio
 
-A static, five-room personal portfolio for Aditya Raval. The experience retains the supplied reference-inspired navigation and page transitions, with a restrained cybersecurity color palette and an accessible light/dark theme switch.
+A static, responsive personal portfolio for Aditya Raval. The site uses a five-room navigation model, light/dark themes, locally compiled Tailwind CSS, and a separate Project Sentinel overview page.
 
 ## Features
 
 - Five navigable sections: Home, The Story, The Work, Off-hours, and Contact.
-- Responsive floating navigation, page indicators, keyboard controls, and touch swipe navigation.
-- Light and dark themes with a circular switch in the top navigation.
-- Theme preference saved locally in the browser (`localStorage`); first visit follows the operating-system preference.
-- Certificate previews and a downloadable/viewable resume.
-- No build step, package manager, framework install, or backend required.
+- Responsive navigation, page indicators, keyboard controls, and touch-swipe navigation.
+- Light and dark themes with a locally stored browser preference.
+- Certificate previews using a native HTML dialog.
+- Project Sentinel overview page at `/project-sentinel.html`.
+- Optimized WebP certificate thumbnails with original certificate files retained for previews.
+- No application server or database is required; the site is static.
+
+## Requirements
+
+- Node.js and npm, for rebuilding the compiled Tailwind stylesheet.
+- Python 3 (or another static HTTP server), for local preview.
+- An internet connection for Google Fonts. Tailwind CSS is compiled locally and is not loaded from a CDN.
+
+## Install and build CSS
+
+From the repository root:
+
+```bash
+npm ci
+npm run build:css
+```
+
+The build reads `assets/css/tailwind.input.css` and `tailwind.config.js`, then writes the production stylesheet to `assets/css/tailwind.generated.css`.
+
+During development, keep the stylesheet watching for changes in a separate terminal:
+
+```bash
+npm run watch:css
+```
+
+Rebuild the stylesheet after changing Tailwind utility classes in the HTML or JavaScript templates.
+
+## Run locally
+
+After installing dependencies and building the CSS, start a static server from the repository root:
+
+```bash
+python -m http.server 4173
+```
+
+On Windows PowerShell, `py -m http.server 4173` also works. Open <http://localhost:4173>.
 
 ## Project structure
 
 ```text
 .
 ├── index.html
-├── README.md
-├── .editorconfig
-├── .gitignore
+├── project-sentinel.html
+├── package.json
+├── package-lock.json
+├── tailwind.config.js
+├── vercel.json
+├── robots.txt
+├── sitemap.xml
 └── assets/
     ├── css/
-    │   └── portfolio.css
+    │   ├── portfolio.css
+    │   ├── project-sentinel.css
+    │   ├── tailwind.input.css
+    │   └── tailwind.generated.css
     ├── js/
     │   ├── theme-init.js
     │   ├── theme.js
     │   ├── navigation.js
     │   └── certificates.js
     ├── images/
-    │   ├── aditya-raval.jpg
+    │   ├── aditya-photo.jpg
     │   └── favicon.png
-    ├── certificates/
-    │   └── [certificate images]
-    └── documents/
-        └── aditya-raval-resume.pdf
+    ├── certifications/
+    │   └── optimized/
+    │       └── [WebP certificate thumbnails]
+    └── resume/
+        └── Aditya_Raval_Resume.pdf
 ```
 
-## Run locally
-
-Python 3 is sufficient. From this directory, run:
-
-```bash
-python -m http.server 4173
-```
-
-Open <http://localhost:4173> in a browser. On Windows, `py -m http.server 4173` also works. An internet connection is used for the Tailwind CDN and Google Fonts; the portfolio content and local assets are served from this folder.
+Original high-resolution certificate images are stored in `assets/certifications/`; the optimized thumbnail versions are in `assets/certifications/optimized/`.
 
 ## Theme behavior
 
-The first visit follows the system color preference. After a visitor uses the theme switch, that choice is saved in local storage under `aditya-portfolio-theme` and remains in effect on future visits in the same browser.
+The first visit follows the operating-system color preference. After a visitor changes the theme, the choice is saved in local storage under `aditya-portfolio-theme` and reused in that browser.
+
+## Accessibility notes
+
+Inactive portfolio sections are removed from keyboard navigation and the accessibility tree using the `inert` attribute. Section changes are announced to assistive technology. Certificate previews use the browser's native modal dialog behavior, including Escape handling and focus return.
 
 ## Contact
 
 Email: [adityaraval.contact@gmail.com](mailto:adityaraval.contact@gmail.com)
 
-## Deployment safety
+## Testing and deployment
 
-This is a standalone local source package. It contains no Git history, deployment credentials, or automatic publishing configuration. It has not been published, and no live website, repository, DNS setting, or hosting deployment has been modified. Review and explicitly approve the package before any deployment.
+There is currently no automated test suite in this repository. Before merging or deploying changes, run the CSS build, review the site at desktop and mobile widths, test navigation and the certificate dialog using a keyboard, and check the browser console for errors. The site is deployed through Vercel from the repository's production branch; changes on a separate branch should be reviewed in a preview deployment before merging.

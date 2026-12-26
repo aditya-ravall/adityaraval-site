@@ -4,7 +4,8 @@
   "description": "A static, five-room personal portfolio for Aditya Raval. The experience retains the supplied reference-inspired navigation and page transitions, with a restrained cybersecurity color palette and an accessible light/dark theme switch.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build:css": "tailwindcss -i ./assets/css/tailwind.input.css -o ./assets/css/tailwind.generated.css --minify",
+    "watch:css": "tailwindcss -i ./assets/css/tailwind.input.css -o ./assets/css/tailwind.generated.css --watch"
   },
   "repository": {
     "type": "git",

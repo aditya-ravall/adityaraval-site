@@ -7,11 +7,25 @@
   const wipe=document.getElementById('wipe'), wipeLabel=document.getElementById('wipe-label'), counter=document.getElementById('page-counter');
   let current=null, busy=false; const prefersReduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function setActive(name){
-    Object.keys(pages).forEach(k=>pages[k].classList.toggle('active',k===name));
-    document.querySelectorAll('[data-go]').forEach(btn=>{const target=btn.getAttribute('data-go');btn.classList.toggle('is-active',target===name&&btn.classList.contains('nav-link'));});
+    Object.keys(pages).forEach(k=>{
+      const active = k === name;
+      pages[k].classList.toggle('active', active);
+      pages[k].inert = !active;
+      pages[k].setAttribute('aria-hidden', String(!active));
+    });
+    document.querySelectorAll('.nav-link[data-go]').forEach(btn=>{
+      const active = btn.getAttribute('data-go') === name;
+      btn.classList.toggle('is-active', active);
+      if(active) btn.setAttribute('aria-current','page');
+      else btn.removeAttribute('aria-current');
+    });
     [...dotsHost.children].forEach((d,i)=>d.classList.toggle('is-active',ORDER[i]===name));
     counter.textContent=String(ORDER.indexOf(name)+1).padStart(2,'0')+' / '+String(ORDER.length).padStart(2,'0');
-    if(pages[name]) pages[name].scrollTop=0; current=name; history.replaceState(null,'','#'+name);
+    if(pages[name]) pages[name].scrollTop=0;
+    const announcer=document.getElementById('page-announcer');
+    if(announcer) announcer.textContent='Current section: '+LABELS[name];
+    current=name;
+    history.replaceState(null,'','#'+name);
   }
   function goTo(name,{animate=true}={}){
     if(!ORDER.includes(name)||name===current||busy)return;
@@ -21,7 +35,13 @@
   }
   document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(!t)return;e.preventDefault();goTo(t.getAttribute('data-go'));});
   document.addEventListener('keydown',e=>{
-    if(e.target.matches('input,textarea,button,a')) { if(e.target.matches('button,a') && !['ArrowRight','ArrowLeft','PageDown','PageUp','Home','End'].includes(e.key)) return; }
+    const target=e.target;
+    const editable=target instanceof HTMLElement && (
+      target.isContentEditable || target.matches('input,textarea,select,[contenteditable="true"]')
+    );
+    if(editable || e.altKey || e.ctrlKey || e.metaKey) return;
+    const navigationKeys=['ArrowRight','ArrowLeft','PageDown','PageUp','Home','End'];
+    if(target instanceof Element && target.closest('button,a') && !navigationKeys.includes(e.key)) return;
     const i=ORDER.indexOf(current);
     if(e.key==='ArrowRight'||e.key==='PageDown'){if(i<ORDER.length-1){e.preventDefault();goTo(ORDER[i+1]);}}
     else if(e.key==='ArrowLeft'||e.key==='PageUp'){if(i>0){e.preventDefault();goTo(ORDER[i-1]);}}
